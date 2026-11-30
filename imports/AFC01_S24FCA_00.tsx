@@ -68,10 +68,10 @@ export const AFC01_S24FCA_00 = (props: ChipProps<typeof pinLabels>) => {
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin3"]} pcbX="-4.7498mm" pcbY="1.40011785mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin2"]} pcbX="-5.249926mm" pcbY="1.40011785mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin1"]} pcbX="-5.749798mm" pcbY="1.40011785mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-8.26389000000006,"y":-2.280088149999983},{"x":-8.26389000000006,"y":-4.370508149999864},{"x":8.256269999999972,"y":-4.370508149999864},{"x":8.256269999999972,"y":-4.243508149999911}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":8.250046999999881,"y":-4.275080349999826},{"x":8.263000999999917,"y":-2.2813327499998195}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":8.263000999999917,"y":-0.21900514999981624},{"x":8.263000999999917,"y":1.1629834500000698},{"x":6.131102800000008,"y":1.1629834500000698}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-6.131026599999927,"y":1.1630088500000966},{"x":-8.26287400000001,"y":1.1630088500000966},{"x":-8.26287400000001,"y":-0.21892894999996315}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-8.26389,"y":-2.315117},{"x":-8.26389,"y":-4.370508},{"x":8.25627,"y":-4.370508},{"x":8.25627,"y":-4.243508}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":8.250047,"y":-4.27508},{"x":8.262781,"y":-2.315117}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":8.263001,"y":-0.185119},{"x":8.263001,"y":1.162983},{"x":6.165051,"y":1.162983}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-6.164797,"y":1.163009},{"x":-8.262874,"y":1.163009},{"x":-8.262874,"y":-0.185119}]} />
 <silkscreencircle strokeWidth="0.15mm" pcbX="-6.549898mm" pcbY="1.77502185mm" radius="0.199898mm" />
 <ReferenceLabel name={props.name} />
 <courtyardoutline outline={[{"x":-8.69981800000005,"y":2.300116550000098},{"x":8.69981800000005,"y":2.300116550000098},{"x":8.69981800000005,"y":-4.557033550000028},{"x":-8.69981800000005,"y":-4.557033550000028},{"x":-8.69981800000005,"y":2.300116550000098}]} />

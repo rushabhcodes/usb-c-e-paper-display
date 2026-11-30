@@ -28,10 +28,10 @@ export const TS_1088_AR02016 = (props: PushButtonProps<typeof pinLabels>) => {
       footprint={<footprint>
         <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin1"]} pcbX="-2.184908mm" pcbY="0mm" width="1.229995mm" height="1.8599912mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin2"]} pcbX="2.184908mm" pcbY="0mm" width="1.229995mm" height="1.8599912mm" shape="rect" />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-2.026208800000063,"y":1.5411958000000823},{"x":-2.026208800000063,"y":1.1101323999999977}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-2.026208800000063,"y":-1.5411957999999686},{"x":-2.026208800000063,"y":-1.1101324000001114}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":2.0262087999999494,"y":-1.1101324000001114},{"x":2.0262087999999494,"y":-1.5411957999999686}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":2.0262087999999494,"y":1.5411958000000823},{"x":2.0262087999999494,"y":1.1101323999999977}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-2.026209,"y":1.541196},{"x":-2.026209,"y":1.194996}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-2.026209,"y":-1.541196},{"x":-2.026209,"y":-1.194996}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":2.026209,"y":-1.194996},{"x":2.026209,"y":-1.541196}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":2.026209,"y":1.541196},{"x":2.026209,"y":1.194996}]} />
 <silkscreenpath strokeWidth="0.15mm" route={[{"x":2.0262087999999494,"y":1.5411958000000823},{"x":-2.026208800000063,"y":1.5411958000000823}]} />
 <silkscreenpath strokeWidth="0.15mm" route={[{"x":2.0262087999999494,"y":-1.5411957999999686},{"x":-2.026208800000063,"y":-1.5411957999999686}]} />
 <silkscreencircle strokeWidth="0.15mm" pcbX="0mm" pcbY="0mm" radius="0.899922mm" />

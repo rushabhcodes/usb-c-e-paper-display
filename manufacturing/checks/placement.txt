@@ -1,10 +1,11 @@
+$ tsci check placement board.circuit.tsx
 placement summary: no placement issues
 
 board top-layer utilization:
-- occupied: 12.441% (746.48mm^2 of 6000mm^2)
+- occupied: 12.811% (768.66mm^2 of 6000mm^2)
 - empty spaces over 5% of board area:
   - 24.385% (1463.103mm^2); bounds=(minX=-4.593mm, maxX=50mm, minY=-30mm, maxY=-3.2mm)
-  - 17.437% (1046.211mm^2); bounds=(minX=-50mm, maxX=30.2mm, minY=16.955mm, maxY=30mm)
+  - 16.123% (967.351mm^2); bounds=(minX=-26.075mm, maxX=23.315mm, minY=10.414mm, maxY=30mm)
   - 5.47% (328.178mm^2); bounds=(minX=-50mm, maxX=-31.05mm, minY=-30mm, maxY=-12.682mm)
 
 board-edge status:
@@ -12,6 +13,7 @@ board-edge status:
 - F1: 8.96mm inside left edge
 - U2: 9.315mm inside left edge
 - U3: 13.739mm inside top edge
+- U6: 7.75mm inside top edge
 - U4: 2.239mm inside right edge
 - U1: 24.76mm inside bottom edge
 - U5: 17.15mm inside left edge
@@ -51,6 +53,8 @@ board-edge status:
 - C34: 15.025mm inside left edge
 - C35: 21.325mm inside bottom edge
 - C36: 18.325mm inside bottom edge
+- C37: 6.4mm inside left edge
+- C38: 10.05mm inside top edge
 - C22: 5.7mm inside right edge
 - C23: 9.8mm inside right edge
 - C24: 11.55mm inside top edge

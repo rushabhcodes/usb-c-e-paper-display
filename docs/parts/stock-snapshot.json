@@ -1,198 +1,212 @@
 {
   "C11702": {
-    "stock": 28584672,
+    "stock": 24649705,
     "price": 0.0011,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:36.802Z",
+    "checkedAt": "2026-11-30T18:37:03.280Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C11702"
   },
-  "C141836": {
-    "stock": 461325,
-    "price": 0.0664,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:37.058Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C141836"
-  },
   "C13585": {
-    "stock": 3898583,
-    "price": 0.1201,
+    "stock": 3465057,
+    "price": 0.1096,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:37.347Z",
+    "checkedAt": "2026-11-30T18:37:09.274Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C13585"
   },
-  "C1548": {
-    "stock": 1355121,
-    "price": 0.0019,
+  "C141836": {
+    "stock": 422313,
+    "price": 0.0653,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:37.846Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C1548"
-  },
-  "C1525": {
-    "stock": 31944970,
-    "price": 0.0029,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:38.109Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C1525"
+    "checkedAt": "2026-11-30T18:37:15.313Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C141836"
   },
   "C14663": {
-    "stock": 50793847,
-    "price": 0.0051,
+    "stock": 46427244,
+    "price": 0.0055,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:38.338Z",
+    "checkedAt": "2026-11-30T18:37:21.449Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C14663"
   },
-  "C15850": {
-    "stock": 9200740,
-    "price": 0.0312,
+  "C1525": {
+    "stock": 26467471,
+    "price": 0.0048,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:38.965Z",
+    "checkedAt": "2026-11-30T18:37:27.575Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C1525"
+  },
+  "C1548": {
+    "stock": 1255524,
+    "price": 0.0019,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:37:33.931Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C1548"
+  },
+  "C15849": {
+    "stock": 16193583,
+    "price": 0.0136,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:37:40.130Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C15849"
+  },
+  "C15850": {
+    "stock": 9615417,
+    "price": 0.0304,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:37:46.470Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C15850"
   },
   "C165948": {
-    "stock": 446177,
-    "price": 0.1871,
+    "stock": 382095,
+    "price": 0.1874,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:39.022Z",
+    "checkedAt": "2026-11-30T18:37:52.448Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C165948"
   },
-  "C15849": {
-    "stock": 11714288,
-    "price": 0.0141,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:39.208Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C15849"
-  },
-  "C22935": {
-    "stock": 5476513,
-    "price": 0.0016,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:39.725Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C22935"
-  },
-  "C20625731": {
-    "stock": 9197,
-    "price": 0.3967,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:39.902Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C20625731"
-  },
   "C19193043": {
-    "stock": 117468,
+    "stock": 117301,
     "price": 0.0489,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:39.939Z",
+    "checkedAt": "2026-11-30T18:37:58.813Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C19193043"
   },
+  "C20625731": {
+    "stock": 12726,
+    "price": 0.3972,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:38:04.545Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C20625731"
+  },
+  "C22935": {
+    "stock": 5012629,
+    "price": 0.0016,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:38:10.770Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C22935"
+  },
   "C23186": {
-    "stock": 17700903,
+    "stock": 16755616,
     "price": 0.0015,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:40.516Z",
+    "checkedAt": "2026-11-30T18:38:16.482Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C23186"
   },
-  "C25804": {
-    "stock": 41279175,
-    "price": 0.0017,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:40.586Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C25804"
-  },
   "C25190": {
-    "stock": 715104,
+    "stock": 667339,
     "price": 0.0017,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:40.739Z",
+    "checkedAt": "2026-11-30T18:38:22.182Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C25190"
   },
-  "C382278": {
-    "stock": 61435,
-    "price": 0.0127,
+  "C25804": {
+    "stock": 38125873,
+    "price": 0.0017,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:41.298Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C382278"
+    "checkedAt": "2026-11-30T18:38:27.851Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C25804"
   },
   "C25981": {
-    "stock": 535485,
-    "price": 0.0035,
+    "stock": 493608,
+    "price": 0.0029,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:41.546Z",
+    "checkedAt": "2026-11-30T18:38:33.727Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C25981"
   },
   "C262669": {
-    "stock": 64124,
-    "price": 0.1209,
+    "stock": 62660,
+    "price": 0.1211,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:41.619Z",
+    "checkedAt": "2026-11-30T18:38:39.465Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C262669"
   },
-  "C408335": {
-    "stock": 16006,
-    "price": 0.1445,
+  "C382278": {
+    "stock": 56305,
+    "price": 0.0127,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:42.257Z",
+    "checkedAt": "2026-11-30T18:38:45.306Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C382278"
+  },
+  "C39843328": {
+    "stock": 10203,
+    "price": 1.5192,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:38:51.066Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C39843328"
+  },
+  "C408335": {
+    "stock": 12661,
+    "price": 0.1448,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:38:56.721Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C408335"
   },
   "C412634": {
     "stock": 4867,
-    "price": 0.0911,
+    "price": 0.0913,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:42.422Z",
+    "checkedAt": "2026-11-30T18:39:02.640Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C412634"
   },
-  "C39843328": {
-    "stock": 10587,
-    "price": 1.5166,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:42.538Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C39843328"
-  },
-  "C469327": {
-    "stock": 33222,
-    "price": 0.2605,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:43.109Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C469327"
-  },
   "C45783": {
-    "stock": 4647559,
-    "price": 0.1085,
+    "stock": 4196152,
+    "price": 0.0891,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:43.262Z",
+    "checkedAt": "2026-11-30T18:39:08.537Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C45783"
   },
-  "C51118": {
-    "stock": 16978,
-    "price": 0.1668,
+  "C469327": {
+    "stock": 29943,
+    "price": 0.2609,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:43.476Z",
+    "checkedAt": "2026-11-30T18:39:14.548Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C469327"
+  },
+  "C51118": {
+    "stock": 36365,
+    "price": 0.1671,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:39:20.317Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C51118"
   },
-  "C7519": {
-    "stock": 44945,
-    "price": 0.1538,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:44.013Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C7519"
-  },
-  "C720477": {
-    "stock": 752370,
-    "price": 0.0505,
-    "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:44.063Z",
-    "sourceUrl": "https://jlcpcb.com/partdetail/C720477"
-  },
   "C602018": {
-    "stock": 62282,
-    "price": 0.0469,
+    "stock": 45228,
+    "price": 0.0478,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:44.142Z",
+    "checkedAt": "2026-11-30T18:39:26.856Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C602018"
   },
-  "C82046": {
-    "stock": 164764,
-    "price": 0.0588,
+  "C720477": {
+    "stock": 658195,
+    "price": 0.0506,
     "currency": "USD",
-    "checkedAt": "2026-11-24T17:25:44.817Z",
+    "checkedAt": "2026-11-30T18:39:33.443Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C720477"
+  },
+  "C7519": {
+    "stock": 37748,
+    "price": 0.1525,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:39:39.362Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C7519"
+  },
+  "C82046": {
+    "stock": 150443,
+    "price": 0.0581,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T18:39:45.221Z",
     "sourceUrl": "https://jlcpcb.com/partdetail/C82046"
+  },
+  "C131941": {
+    "stock": 45770,
+    "price": 0.3415,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T20:05:29.995Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C131941"
+  },
+  "C57112": {
+    "stock": 3754232,
+    "price": 0.0103,
+    "currency": "USD",
+    "checkedAt": "2026-11-30T20:05:31.007Z",
+    "sourceUrl": "https://jlcpcb.com/partdetail/C57112"
   }
 }

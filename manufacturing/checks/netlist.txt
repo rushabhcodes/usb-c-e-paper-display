@@ -1,3 +1,4 @@
+$ tsci check netlist board.circuit.tsx
 Errors: 0
 Warnings: 0
 
@@ -7,6 +8,7 @@ COMPONENTS:
  - F1: F1, source_component
  - U2: USBLC6-2SC6
  - U3: AP2112K-3.3TRG1
+ - U6: TPS22918DBVR
  - U4: AP2112K-3.3TRG1
  - U1: RP2354B
  - U5: TLV62569DBVR
@@ -46,6 +48,8 @@ COMPONENTS:
  - C34: 10uF capacitor
  - C35: 22uF capacitor
  - C36: 22uF capacitor
+ - C37: 1uF capacitor
+ - C38: 10nF capacitor
  - C22: 1uF capacitor
  - C23: 1uF capacitor
  - C24: 1uF capacitor
@@ -111,9 +115,20 @@ NET: VSYS
   - U5 VIN
   - C34 pin1
   - U4 VIN
+  - U6 VOUT
+  - U6 QOD
   - U3 EN
   - U3 VIN
+
+NET: USB_FUSED
+  - U6 ON
+  - U6 VIN
+  - C37 pin1
   - F1 pin2
+
+NET: INRUSH_CT
+  - U6 CT
+  - C38 pin1
 
 NET: EPD_VSHR
   - C22 pin1
@@ -262,10 +277,6 @@ NET: EPD_VGL
   - J2 pin23
 
 NET: GND
-  - J1 EH4
-  - J1 EH3
-  - J1 EH2
-  - J1 EH1
   - TP1 pin1
   - C31 pin2
   - C30 pin2
@@ -299,6 +310,13 @@ NET: GND
   - U2 pin2
   - J1 GND2
   - J1 GND1
+  - C38 pin2
+  - C37 pin2
+  - U6 GND
+  - J1 EH4
+  - J1 EH3
+  - J1 EH2
+  - J1 EH1
   - U1 GND
   - U1 VREG_FB
   - U1 VREG_PGND
@@ -409,7 +427,7 @@ J1 (TYPE-C-31-M-12)
 
 F1 (1206L050/33NR)
 - pin1: NETS(VBUS)
-- pin2: NETS(VSYS)
+- pin2: NETS(USB_FUSED)
 
 U2 (USBLC6-2SC6)
 - pin1: NETS(USB_DP)
@@ -425,6 +443,14 @@ U3 (AP2112K-3.3TRG1)
 - pin3(EN): NETS(VSYS)
 - pin4(NC): NOT_CONNECTED
 - pin5(VOUT): NETS(V3V3)
+
+U6 (TPS22918DBVR)
+- pin1(VIN): NETS(USB_FUSED)
+- pin2(GND): NETS(GND)
+- pin3(ON): NETS(USB_FUSED)
+- pin4(CT): NETS(INRUSH_CT)
+- pin5(QOD): NETS(VSYS)
+- pin6(VOUT): NETS(VSYS)
 
 U4 (AP2112K-3.3TRG1)
 - pin1(VIN): NETS(VSYS)
@@ -694,6 +720,14 @@ C36 (22uF undefined)
 - pin1: NETS(VCORE)
 - pin2: NETS(GND)
 
+C37 (1uF undefined)
+- pin1: NETS(USB_FUSED)
+- pin2: NETS(GND)
+
+C38 (10nF undefined)
+- pin1: NETS(INRUSH_CT)
+- pin2: NETS(GND)
+
 C22 (1uF undefined)
 - pin1: NETS(EPD_VSHR)
 - pin2: NETS(GND)
@@ -819,4 +853,3 @@ TP5
 
 TP6
 - pin1: NETS(RUN)
-

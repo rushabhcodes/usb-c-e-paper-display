@@ -29,6 +29,8 @@
     "dist",
     ".claude",
     ".legacy-external-routing",
-    ".toolchains"
+    ".toolchains",
+    "logs",
+    "checks"
   ]
 }

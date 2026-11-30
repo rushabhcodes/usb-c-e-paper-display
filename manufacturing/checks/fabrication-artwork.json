@@ -1,0 +1,25 @@
+{
+  "result": "PASS",
+  "archive_sha256": "e41a5e08dafdd11fce477497b82b8dd0a8a5608c2277f68bc1dba52186cecfad",
+  "minimum_legend_stroke_mm": 0.15,
+  "legend_stroke_counts": {
+    "0.153": 3184,
+    "0.15": 407,
+    "0.18": 112
+  },
+  "minimum_legend_to_mask_opening_mm": 0.15114979541734494,
+  "nearest_points_mm": [
+    [
+      -39.918484419498334,
+      22.851752276011112
+    ],
+    [
+      -39.9286785541425,
+      23.00255791341755
+    ]
+  ],
+  "minimum_required_stroke_mm": 0.15,
+  "minimum_required_clearance_mm": 0.15,
+  "exposed_fiducials": 3,
+  "source": "https://jlcpcb.com/capabilities/pcb-capabilities"
+}

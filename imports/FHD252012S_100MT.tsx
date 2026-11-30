@@ -14,8 +14,8 @@ export const FHD252012S_100MT = (props: Omit<InductorProps, "inductance">) => {
       footprint={<footprint>
         <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin2"]} pcbX="0.950468mm" pcbY="0mm" width="0.999998mm" height="2.1999956mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin1"]} pcbX="-0.950468mm" pcbY="0mm" width="0.999998mm" height="2.1999956mm" shape="rect" />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-1.2445237999999108,"y":1.3209016000000702},{"x":1.255496600000015,"y":1.3209016000000702}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-1.2445237999999108,"y":-1.2952983999999788},{"x":1.255496600000015,"y":-1.2952983999999788}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.29057,"y":1.320902},{"x":0.29057,"y":1.320902}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.2595,"y":-1.295298},{"x":0.2595,"y":-1.295298}]} />
 <ReferenceLabel name={props.name} />
 <courtyardoutline outline={[{"x":-1.7004670000000033,"y":1.3499977999999828},{"x":1.700467000000117,"y":1.3499977999999828},{"x":1.700467000000117,"y":-1.3499977999999828},{"x":-1.7004670000000033,"y":-1.3499977999999828},{"x":-1.7004670000000033,"y":1.3499977999999828}]} />
       </footprint>}

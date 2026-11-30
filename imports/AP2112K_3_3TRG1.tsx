@@ -34,8 +34,10 @@ export const AP2112K_3_3TRG1 = (props: ChipProps<typeof pinLabels>) => {
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin1"]} pcbX="-0.949706mm" pcbY="-1.299972mm" width="0.6223mm" height="1.1049mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin2"]} pcbX="-0.000508mm" pcbY="-1.299972mm" width="0.6223mm" height="1.1049mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin3"]} pcbX="0.949706mm" pcbY="-1.299972mm" width="0.6223mm" height="1.1049mm" shape="rect" />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":1.41193520000013,"y":-0.5003799999999501},{"x":-1.3871447999999873,"y":-0.5003799999999501}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-1.3871447999999873,"y":-0.5003799999999501},{"x":-1.3871447999999873,"y":0.5003799999999501},{"x":1.41193520000013,"y":0.5003799999999501},{"x":1.41193520000013,"y":-0.5003799999999501}]} />
+
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-1.387145,"y":-0.50038},{"x":-1.387145,"y":0.50038},{"x":-1.372401,"y":0.50038}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.527011,"y":0.50038},{"x":0.527011,"y":0.50038}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":1.372401,"y":0.50038},{"x":1.411935,"y":0.50038},{"x":1.411935,"y":-0.50038}]} />
 <silkscreenpath strokeWidth="0.15mm" route={[{"x":-1.779549399999837,"y":-1.5214599999999336},{"x":-1.9027377800492786,"y":-1.3963714714953994},{"x":-1.7782793999998603,"y":-1.2725464797605355},{"x":-1.6538210199506693,"y":-1.3963714714953994},{"x":-1.7770093999999972,"y":-1.5214599999999336}]} />
 <ReferenceLabel name={props.name} />
 <courtyardoutline outline={[{"x":-1.6999843999999484,"y":2.102422000000047},{"x":1.700009800000089,"y":2.102422000000047},{"x":1.700009800000089,"y":-2.102422000000047},{"x":-1.6999843999999484,"y":-2.102422000000047},{"x":-1.6999843999999484,"y":2.102422000000047}]} />

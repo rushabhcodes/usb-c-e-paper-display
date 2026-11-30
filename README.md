@@ -4,21 +4,22 @@ A 100 × 60 mm controller PCB for the **Good Display GDEY075T7**: a **7.5-inch, 
 
 The panel manufacturer lists 3 s full, 1.5 s fast, and 0.3 s partial refresh at 25 °C. Actual timing depends on temperature and the panel's waveforms. This is a dashboard / text display, with periodic full refreshes to clear ghosting. The panel itself is purchased separately from the PCB assembly.
 
-The validated Rev C PCB, firmware and 18 mm enclosure are available in [release v1.3.0](https://github.com/rushabhcodes/usb-c-e-paper-display/releases/tag/v1.3.0). The native full-product build has zero errors and warnings; Gerber shorts, default style and continuous-copper checks pass.
+The Rev D fabrication files are in [manufacturing/](manufacturing/) and include controlled-rise USB power and fabrication-width silkscreen. The RP2354B firmware and 18 mm enclosure remain compatible. The native full-product build has zero errors and warnings; Gerber shorts, default style and continuous-copper checks pass.
 
 **Manufacturing status is recorded in `manufacturing/VALIDATION.md`; use that file to determine whether the fabrication release has passed its checks.**
 
 ## Hardware
 
 - Bare RP2354B in QFN-80, including exposed ground pad 81, 3.3 V I/O and an external 1.092 V core buck supply.
-- 2 MB stacked flash inside RP2354B; no external flash chip. U5 is now a TLV62569 core buck regulator. See [Rev C hardware details](docs/RP2354B.md).
+- 2 MB stacked flash inside RP2354B; no external flash chip. U5 is now a TLV62569 core buck regulator. See [Rev D hardware details](docs/RP2354B.md).
 - Raspberry Pi's recommended ABM8-272-T3 12 MHz crystal, 15 pF load capacitors, and 1 kΩ drive resistor.
 - USB-C USB 2.0 device port, separate 5.1 kΩ CC resistors, 27 Ω data series resistors, USBLC6-2SC6 ESD protection, and a 500 mA resettable input fuse. This port uses USB 5 V; it does not negotiate USB PD.
+- TPS22918 USB power switch with a 10 nF timing capacitor; only 2.1 µF nominal bypass is upstream. All regulator bulk capacitors charge through the controlled-rise switch. See [USB power design](docs/USB-POWER.md).
 - Independent 3.3 V regulators for the MCU and display. GP14 enables display power; a pulldown leaves it off during reset.
 - 24-contact, 0.5 mm pitch, bottom-contact ZIF connector. Pin 1 is marked; insert the panel tail with exposed contacts facing the PCB.
 - Si1308EDL boost MOSFET, 10 µH / 1 A inductor, three MBR0530 rectifiers, 0.47 Ω current sensing, and 50 V ceramic reservoir / flying capacitors.
 - BOOTSEL and RESET buttons; six SWD / supply probe pads; four 3.2 mm mounting holes and three assembly fiducials.
-- Four copper layers, with an inner ground pour beneath the signals. An inner1 ground pour provides a ground reference; the native router can use all four layers for signals and power. Components are assembled on the top side; 76 readable reference names are on the component-side top silkscreen.
+- Four copper layers, with an inner ground pour beneath the signals. An inner1 ground pour provides a ground reference; the native router can use all four layers for signals and power. Components are assembled on the top side; 79 readable reference names are on the component-side top silkscreen.
 
 ## Build and inspect
 
@@ -56,7 +57,7 @@ The packager includes every non-hidden Git-tracked file, verifies the validated 
 
 Verify a published version with `python scripts/verify-tsci-package.py VERSION`. This downloads its source files into a new directory, checks the manifest, installs the pinned dependencies, exercises the stock and test helpers, and performs a fresh native build plus all release checks. Generated `dist` files are excluded from the download. The rebuilt PCB and CAD must match the included fabrication release.
 
-Rev C uses four layers for RP2354B fanout and an inner ground reference. The PCB uses 0.30 mm drilled vias and 0.55 mm pads, avoiding the previous small-drill fabrication charge. Complex parts were imported using `tsci import C… --jlcpcb --use-exact-footprint`; their imported footprints are in `imports/`. Solder mask, stencil apertures and reference markings are adjusted for fabrication; the USB shell slots are enlarged to 0.8 × 1.6 mm while retaining the outer board-edge clearance. Passives also use exact CLI-imported footprints with explicit LCSC codes. `docs/parts/` contains the part discovery responses; inventory is refreshed from exact JLCPCB product records with `bun run refresh:stock`. The supplier engine retains native lookup, footprint and orientation checks; only verified inventory younger than six hours supplements an unknown catalog result. Unknown or expired inventory remains a warning. The previous external-routing release is superseded and excluded from current release packages.
+Rev D uses four layers for RP2354B fanout and an inner ground reference. The PCB uses 0.30 mm drilled vias and 0.55 mm pads, avoiding the previous small-drill fabrication charge. Complex parts were imported using `tsci import C… --jlcpcb --use-exact-footprint`; their imported footprints are in `imports/`. Solder mask, stencil apertures and reference markings are adjusted for fabrication; the USB shell slots are enlarged to 0.8 × 1.6 mm while retaining the outer board-edge clearance. Passives also use exact CLI-imported footprints with explicit LCSC codes. `docs/parts/` contains the part discovery responses; inventory is refreshed from exact JLCPCB product records with `bun run refresh:stock`. The supplier engine retains native lookup, footprint and orientation checks; only verified inventory younger than six hours supplements an unknown catalog result. Unknown or expired inventory remains a warning. The previous external-routing release is superseded and excluded from current release packages.
 
 The native autorouter receives the source-authored local connections and ground vias, then routes the remaining connections from the current placement. Diagnostic route JSON written by the CLI is output only. `manufacturing/checks/routing-provenance.json` records the fresh inputs, source hashes, solver versions and disabled caches.
 
@@ -64,13 +65,17 @@ See `manufacturing/VALIDATION.md` for measured routing counts, Gerber shorts, de
 
 ## Fabrication package
 
-`manufacturing/JLCPCB-Gerbers-RevC.zip`, `BOM.csv`, and `CPL.csv` are the PCB and top-side assembly files, generated from the fresh tscircuit build. `SMT-Stencil-RevC.zip` provides the stencil. The directory also contains five schematic SVG pages, assembly and PCB views, and check reports. See `manufacturing/VALIDATION.md` for the current routing revision's release status and `ORDERING.md` for fabrication settings. The RP2354B exposed pad has four 1.25 mm stencil windows (54% paste coverage). Probe pads have no stencil openings.
+`manufacturing/JLCPCB-Gerbers-RevD.zip`, `BOM.csv`, and `CPL.csv` are the PCB and top-side assembly files, generated from the fresh tscircuit build. `SMT-Stencil-RevD.zip` provides the stencil. The directory also contains five schematic SVG pages, assembly and PCB views, and check reports. See `manufacturing/VALIDATION.md` for the current routing revision's release status and `ORDERING.md` for fabrication settings. The exported Gerber copper is independently reconstructed to check all 44 nets for shorts and opens, including physically separate ground-plane regions. The actual Gerber legend is checked for at least 0.15 mm strokes and 0.15 mm clearance to soldermask openings. The RP2354B exposed pad has four 1.25 mm stencil windows (54% paste coverage). Probe pads have no stencil openings.
 
 To export a newly validated build, use an absolute output path (the CLI resolves relative exports beside the input file):
 
 ```sh
-bun run --bun tsci export dist/index/circuit.json -f gerbers -o "$PWD/manufacturing/JLCPCB-Gerbers-RevC.zip"
+bun run --bun tsci export dist/index/circuit.json -f gerbers -o "$PWD/manufacturing/JLCPCB-Gerbers-RevD.zip"
 python scripts/package-release.py
+python -m venv .venv-fabrication
+.venv-fabrication/bin/pip install -r scripts/fabrication-requirements.txt
+.venv-fabrication/bin/python scripts/check-fabrication-artwork.py
+.venv-fabrication/bin/python scripts/check-fabrication-connectivity.py
 python scripts/validate-circuit.py
 python scripts/audit-routing.py
 ```
@@ -87,7 +92,7 @@ python -m venv .venv-host
 
 Connect a normal USB-C **data cable** to the left-side socket and a computer USB host. A USB-A-to-C cable also works. Other host devices need an application implementing the included serial image protocol; a charger supplies power only.
 
-Rev C preserves the GPIO assignments and USB protocol, but requires the new RP2354B UF2 in `firmware/releases/rp2354b/`. The archived RP2040 UF2 is incompatible with Rev C.
+The existing Rev C-labelled RP2354B UF2 is also correct for Rev D. Rev D preserves the GPIO assignments and USB protocol, but requires the new RP2354B UF2 in `firmware/releases/rp2354b/`. The archived RP2040 UF2 is incompatible with Rev D.
 
 The firmware validates CRC-checked transfers, finds the changed rectangle, uses fast partial refresh after a full baseline, and runs a clean full refresh after five partial updates. The ready-built UF2 and source are included; software tests pass, while real USB and panel operation await a physical prototype.
 

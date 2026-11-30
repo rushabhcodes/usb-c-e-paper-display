@@ -264,11 +264,11 @@ export const RP2354B = (props: ChipProps<typeof pinLabels>) => {
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin81"]} pcbX="0mm" pcbY="-0mm" width="3.3999932mm" height="3.3999932mm" shape="rect" noSolderPaste />
 {/* Four 1.25 mm windows give 54% paste coverage on the exposed pad. */}
 {[-.725,.725].flatMap(x=>[-.725,.725].map(y=><solderpaste key={`${x}/${y}`} shape="rect" width="1.25mm" height="1.25mm" pcbX={x} pcbY={y} />))}
-<silkscreenpath route={[{"x":-5.076189999999997,"y":4.064380999999997},{"x":-5.076189999999997,"y":5.076189999999997},{"x":-4.064380999999997,"y":5.076189999999997}]} />
-<silkscreenpath route={[{"x":5.076190000000011,"y":4.064380999999997},{"x":5.076190000000011,"y":5.076189999999997},{"x":4.064381000000012,"y":5.076189999999997}]} />
-<silkscreenpath route={[{"x":5.076190000000011,"y":-4.064381000000012},{"x":5.076190000000011,"y":-5.076189999999997},{"x":4.064381000000012,"y":-5.076189999999997}]} />
-<silkscreenpath route={[{"x":-5.076189999999997,"y":-4.064381000000012},{"x":-5.076189999999997,"y":-5.076189999999997},{"x":-4.064380999999997,"y":-5.076189999999997}]} />
-<silkscreencircle pcbX="-5.6575198mm" pcbY="3.800094mm" radius="0.1500124mm" />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-5.07619,"y":4.165094},{"x":-5.07619,"y":5.07619},{"x":-4.165094,"y":5.07619}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":5.07619,"y":4.165094},{"x":5.07619,"y":5.07619},{"x":4.165094,"y":5.07619}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":5.07619,"y":-4.165094},{"x":5.07619,"y":-5.07619},{"x":4.165094,"y":-5.07619}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-5.07619,"y":-4.165094},{"x":-5.07619,"y":-5.07619},{"x":-4.165094,"y":-5.07619}]} />
+<silkscreencircle strokeWidth="0.15mm" pcbX="-5.6575198mm" pcbY="3.800094mm" radius="0.1500124mm" />
 <ReferenceLabel name={props.name} />
 <courtyardoutline outline={[{"x":-5.4900327,"y":5.4900327},{"x":5.4900327,"y":5.4900327},{"x":5.4900327,"y":-5.490032700000015},{"x":-5.4900327,"y":-5.490032700000015},{"x":-5.4900327,"y":5.4900327}]} />
       </footprint>}

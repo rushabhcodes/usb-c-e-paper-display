@@ -1,4 +1,4 @@
-# Firmware v1.1.0 — RP2354B Rev C
+# Firmware v1.1.0 — RP2354B Rev D
 
 Arduino-Pico 6.4.0 compiled the real sketch for Generic RP2350B, Arm, 150 MHz and 2 MB flash. Program storage: 62,052 bytes. Static RAM: 106,656 bytes (of 524,288).
 

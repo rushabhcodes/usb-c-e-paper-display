@@ -1,0 +1,99 @@
+{
+  "method": "Independent Gerbonara + Shapely reconstruction of released Gerber copper, joined only at plated drills",
+  "circle_approximation_sides": 256,
+  "layers": {
+    "top": {
+      "copper_islands": 205,
+      "minimum_disjoint_island_gap_mm": 0.05499800000000121,
+      "minimum_copper_edge_clearance_mm": 0.32587099999999936,
+      "outside_outline_area_mm2": 0.0,
+      "minimum_drawn_line_width_mm": 0.15,
+      "minimum_separate_electrical_cluster_gap_mm": 0.1480790190443815,
+      "closest_separate_cluster_centres_mm": [
+        [
+          40.21559534892537,
+          11.42598338903425
+        ],
+        [
+          44.19576700694015,
+          13.359128651828954
+        ]
+      ]
+    },
+    "inner1": {
+      "copper_islands": 59,
+      "minimum_disjoint_island_gap_mm": 0.042999999999999254,
+      "minimum_copper_edge_clearance_mm": 0.2999999514133269,
+      "outside_outline_area_mm2": 0.0,
+      "minimum_drawn_line_width_mm": 0.15,
+      "minimum_separate_electrical_cluster_gap_mm": 0.1542361840566397,
+      "closest_separate_cluster_centres_mm": [
+        [
+          28.102977014284328,
+          19.89551450871069
+        ],
+        [
+          35.45479797519732,
+          19.06300525841542
+        ]
+      ]
+    },
+    "inner2": {
+      "copper_islands": 129,
+      "minimum_disjoint_island_gap_mm": 0.15862624128195257,
+      "minimum_copper_edge_clearance_mm": 0.32587099999999936,
+      "outside_outline_area_mm2": 0.0,
+      "minimum_drawn_line_width_mm": 0.15,
+      "minimum_separate_electrical_cluster_gap_mm": 0.15862624128195257,
+      "closest_separate_cluster_centres_mm": [
+        [
+          12.671656514447788,
+          7.5085299608980085
+        ],
+        [
+          37.09562134193381,
+          18.671626976965
+        ]
+      ]
+    },
+    "bottom": {
+      "copper_islands": 125,
+      "minimum_disjoint_island_gap_mm": 0.16500341280668282,
+      "minimum_copper_edge_clearance_mm": 0.32587099999999936,
+      "outside_outline_area_mm2": 0.0,
+      "minimum_drawn_line_width_mm": 0.15,
+      "minimum_separate_electrical_cluster_gap_mm": 0.16500341280668282,
+      "closest_separate_cluster_centres_mm": [
+        [
+          -42.40394109114531,
+          -5.015610530141036
+        ],
+        [
+          -42.60000000000001,
+          -3.2000000000000006
+        ]
+      ]
+    }
+  },
+  "plated_drill_features": 144,
+  "nonplated_drills": 6,
+  "minimum_plated_drill_edge_to_edge_mm": 0.0,
+  "distinct_plated_hole_count": 140,
+  "minimum_distinct_plated_hole_edge_to_edge_mm": 0.4411188240425302,
+  "minimum_plated_drill_to_outline_mm": 0.5759010000000018,
+  "minimum_front_soldermask_web_mm": 0.15961899999999984,
+  "minimum_npth_to_copper_mm": 0.2908508198967192,
+  "drills_without_copper_on_multiple_layers": [],
+  "nets_checked": 44,
+  "shorts": [],
+  "opens": {},
+  "missing_connected_pins": [],
+  "unassigned_pins_unexpectedly_touching_named_nets": [],
+  "parser_notes": [
+    "/tmp/epaper-copper-k9wi_8wk/drill-L1-L4.drl:14 \"G90\": G90 header statement found after end of header",
+    "/tmp/epaper-copper-k9wi_8wk/drill_npth.drl:14 \"G90\": G90 header statement found after end of header"
+  ],
+  "result": "PASS",
+  "archive_sha256": "e41a5e08dafdd11fce477497b82b8dd0a8a5608c2277f68bc1dba52186cecfad",
+  "circuit_canonical_sha256": "6ddcd4617f95bb822f7f252b73bbde5441bd0158abf6a11f1711da856af4e998"
+}

@@ -23,7 +23,7 @@ await Promise.all(Array.from({length:3},async()=>{
   results.push({name:part.name,minimum_body_case_z_mm:rearZ,rear_floor_clearance_mm:clearance})
  }
 }))
-if(results.length!==70)throw Error(`Expected 70 supplier models; got ${results.length}`)
+if(results.length!==73)throw Error(`Expected 73 supplier models; got ${results.length}`)
 results.sort((a,b)=>a.rear_floor_clearance_mm-b.rear_floor_clearance_mm)
 writeFileSync('enclosure/component-clearance.json',JSON.stringify({result:'PASS',case_depth_mm:layout.case_depth_mm,rear_floor_mm:2.4,minimum_clearance_mm:results[0].rear_floor_clearance_mm,method:'Official loadCadComponentMesh supplier geometry, native installed coordinate transform',physical_fit_tested:false,components:results},null,2)+'\n')
-console.log('70 component bodies checked; minimum rear clearance:',results[0].name,results[0].rear_floor_clearance_mm.toFixed(3),'mm')
+console.log('73 component bodies checked; minimum rear clearance:',results[0].name,results[0].rear_floor_clearance_mm.toFixed(3),'mm')

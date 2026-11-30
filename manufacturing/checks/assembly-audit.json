@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "assembled_refs": 70,
+  "assembled_refs": 73,
   "bom_cpl_match": true,
   "all_supplier_codes_match": true,
   "coordinate_origin": "PCB centre, matching Gerbers; mm",

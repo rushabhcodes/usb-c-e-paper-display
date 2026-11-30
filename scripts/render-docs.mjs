@@ -7,3 +7,8 @@ for (const [index, name] of ["usb-power", "rp2354b", "raw-panel", "core-power", 
 for (const layer of ["top", "bottom"]) {
   writeFileSync(`manufacturing/pcb-${layer}.svg`, convertCircuitJsonToPcbSvg(circuit, {layer, width: 1800, height: 1080, showSolderMask: true, includeVersion: false, shouldDrawErrors: false, shouldDrawWarnings: false, backgroundColor: "#15181b", colorOverrides: {copper: {top: "#c6a66b", bottom: "#bd9f69"}, drill: "#15181b", substrate: "#1c2023", soldermask: {top: "#24282b", bottom: "#24282b"}, soldermaskWithCopperUnderneath: {top: "#303639", bottom: "#303639"}, soldermaskOverCopper: {top: "#303639", bottom: "#303639"}, silkscreen: {top: "#efece1", bottom: "#efece1"}}}))
 }
+const assembly = circuit.filter(e => !["pcb_trace", "pcb_via", "pcb_copper_pour"].includes(e.type))
+writeFileSync("manufacturing/assembly-top.svg", convertCircuitJsonToPcbSvg(assembly, {
+  layer: "top", width: 1800, height: 1080, showSolderMask: false,
+  showCourtyards: true, includeVersion: false,
+}))

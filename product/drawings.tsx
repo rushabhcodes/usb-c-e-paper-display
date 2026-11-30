@@ -3,7 +3,7 @@ import { Fragment } from "react"
 
 const sheets = [
   {name:"BEZEL",sheet:"02-front-bezel",title:"FRONT BEZEL",note:"Glass pocket 171.2 x 112.2; window 165.2 x 99.92. Four blind 2.6 mm pilots."},
-  {name:"CARRIER",sheet:"03-panel-carrier",title:"PANEL / PCB CARRIER",note:"PCB Rev C: four blind 2.6 mm pilots; right lower fastener offset to clear the flex notch. Unbroken upper glass support ledge."},
+  {name:"CARRIER",sheet:"03-panel-carrier",title:"PANEL / PCB CARRIER",note:"PCB Rev D: four blind 2.6 mm pilots; right lower fastener offset to clear the flex notch. Unbroken upper glass support ledge."},
   {name:"REAR",sheet:"04-rear-cover",title:"REAR COVER",note:"Wall 2.4; case screw pattern 156 x 125.5; four 3.4 mm clearance holes. Left-side USB-C aperture 14 x 8. Rear BOOTSEL / RESET service holes; closed top edge."},
   {name:"STAND",sheet:"05-desk-stand",title:"15 DEGREE DESK CRADLE",note:"Print envelope 110 x 70 x 26. Slot 18.6 wide; 0.6 total case clearance. Print STL sets the bed orientation."},
 ] as const

@@ -7,6 +7,6 @@ test_pixel_polarity_and_bit_order (test_host.ProtocolTests.test_pixel_polarity_a
 test_rp2354b_usb_detection_and_ambiguous_hosts (test_host.ProtocolTests.test_rp2354b_usb_detection_and_ambiguous_hosts) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.065s
+Ran 5 tests in 0.063s
 
 OK

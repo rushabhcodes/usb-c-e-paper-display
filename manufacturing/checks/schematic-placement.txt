@@ -1,1 +1,1 @@
-
+$ tsci check schematic-placement board.circuit.tsx

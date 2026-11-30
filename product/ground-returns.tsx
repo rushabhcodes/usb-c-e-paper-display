@@ -4,6 +4,13 @@ type Return = readonly [string,string,number,number,(readonly [number,number])[]
 // Deliberately placed local pad-to-plane returns. USB shell slots already pass
 // through the ground layer. Each other ground pad has a short top-side via stub.
 export const additionalGroundReturns: readonly Return[] = [
+  ["USB_SHELL1",".J1 > .pin2",-48.8,-3.1],
+  ["USB_SHELL2",".J1 > .pin1",-44.5443,-5.65],
+  ["USB_SHELL3",".J1 > .pin4",-48.8,3.1],
+  ["USB_SHELL4",".J1 > .pin3",-44.5443,5.65],
+  ["INRUSH_GND",".U6 > .pin2",-40.8,20.5],
+  ["C37_RETURN",".C37 > .pin2",-43.2,20.85],
+  ["C38_RETURN",".C38 > .pin2",-33.3,19.5],
   ["USB_GND_A",".J1 > .GND1",-43,4.4],
   ["USB_GND_B",".J1 > .GND2",-42.6,-3.2],
   ["ESD_GND",".U2 > .pin2",-39.1,0],

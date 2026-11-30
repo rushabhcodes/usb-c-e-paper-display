@@ -1,6 +1,5 @@
 """Run independent release gates against a fresh, fully routed native build."""
 import hashlib,json,re,shutil,subprocess
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'manufacturing/checks';OUT.mkdir(exist_ok=True)
@@ -20,8 +19,8 @@ def main():
   (CLI+['check','pcb-style',str(CIRCUIT),'--svg',str(OUT/'pcb-style.svg')],'pcb-style.txt'),
   (['python','scripts/check-continuous-style.py'],'continuous-style.txt'),
  ]
- with ThreadPoolExecutor(max_workers=3) as pool:
-  for done in pool.map(lambda job:run(*job),commands):print(done,'PASS',flush=True)
+ # The two style commands write the same default SVG path; keep them ordered.
+ for command,log in commands:print(run(command,log),'PASS',flush=True)
  shutil.copyfile(ROOT/'checks/check-pcb-style/pcb.svg',OUT/'continuous-style.svg')
  for argv,log in [
   (['python','scripts/validate-circuit.py'],'electrical-audit.json'),

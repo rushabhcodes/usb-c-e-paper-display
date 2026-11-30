@@ -24,8 +24,8 @@ components = {x['name']: x for x in data
 mechanical = [x for x in data if x['type']=='source_component'
               and x['source_component_id'] not in pcb_sources]
 assert all(x['ftype'] in ['subassembly','printedpart'] for x in mechanical), 'Unexpected non-PCB source component'
-expected = {'J1','J2','F1','U1','U2','U3','U4','U5','Y1','SW1','SW2','Q1','L1','L2','D1','D2','D3'}
-expected |= {f'C{i}' for i in range(1,37)} | {f'R{i}' for i in range(1,18)} | {f'TP{i}' for i in range(1,7)}
+expected = {'J1','J2','F1','U1','U2','U3','U4','U5','U6','Y1','SW1','SW2','Q1','L1','L2','D1','D2','D3'}
+expected |= {f'C{i}' for i in range(1,39)} | {f'R{i}' for i in range(1,18)} | {f'TP{i}' for i in range(1,7)}
 assert set(components) == expected, f'Missing/extra components: {set(components)^expected}'
 for name, component in components.items():
     if name.startswith('TP'):
@@ -55,6 +55,24 @@ nets = {x['name']:x['source_net_id'] for x in data if x['type']=='source_net'}
 def pin(ref, number): return ports[components[ref]['source_component_id'],number]
 def on_net(ref, number, net):
     assert root(pin(ref,number)) == root(nets[net]), f'{ref}.{number} is not on {net}'
+
+# TPS22918 physical pin table: only the small input bypass is upstream.
+for ref,number,net in [('F1',1,'VBUS'),('F1',2,'USB_FUSED'),
+    ('U6',1,'USB_FUSED'),('U6',2,'GND'),('U6',3,'USB_FUSED'),
+    ('U6',4,'INRUSH_CT'),('U6',5,'VSYS'),('U6',6,'VSYS'),
+    ('C37',1,'USB_FUSED'),('C37',2,'GND'),('C38',1,'INRUSH_CT'),('C38',2,'GND')]:
+    on_net(ref,number,net)
+assert components['U6']['supplier_part_numbers']['jlcpcb']==['C131941']
+assert components['C38']['supplier_part_numbers']['jlcpcb']==['C57112']
+assert abs(components['C38']['capacitance']-10e-9)<1e-12
+direct_input_caps=[]
+for ref,c in components.items():
+    if c['ftype']!='simple_capacitor':continue
+    endpoints={root(pin(ref,n)) for n in [1,2]}
+    if root(nets['GND']) in endpoints and endpoints & {root(nets['VBUS']),root(nets['USB_FUSED'])}:
+        direct_input_caps.append((ref,c['capacitance']))
+assert {r for r,_ in direct_input_caps}=={'C1','C2','C37'}
+assert sum(c for _,c in direct_input_caps)*1.1 < 10e-6, 'Uncontrolled USB input capacitance exceeds 10 uF with tolerance'
 
 # RP2354B physical pin table; external-core mode is datasheet Figure 24.
 for number in [5,15,24,29,41,50,59,60,61,64,68,69,76]: on_net('U1',number,'V3V3')
@@ -89,7 +107,7 @@ for ref,net in [('U3','V3V3'),('U4','EPD_3V3')]:
     for number,target in {1:'VSYS',2:'GND',5:net}.items(): on_net(ref,number,target)
 on_net('U4',3,'EPD_EN')
 for ref,number,net in [('Q1',1,'EPD_GDR'),('Q1',2,'EPD_RESE'),('Q1',3,'EPD_SW'),('R11',1,'EPD_RESE'),('R11',2,'GND'),('D1',1,'EPD_PUMP'),('D1',2,'EPD_VGL'),('D2',1,'GND'),('D2',2,'EPD_PUMP'),('D3',1,'EPD_VGH'),('D3',2,'EPD_SW')]: on_net(ref,number,net)
-assert len({root(nets[n]) for n in ['VBUS','VSYS','V3V3','VCORE','EPD_3V3','GND']}) == 6, 'Supply rails unexpectedly merged'
+assert len({root(nets[n]) for n in ['VBUS','USB_FUSED','VSYS','V3V3','VCORE','EPD_3V3','GND']}) == 7, 'Supply rails unexpectedly merged'
 assert len({root(nets[n]) for n in ['USB_DP','USB_DM','USB_DP_MCU','USB_DM_MCU']}) == 4, 'USB data nets unexpectedly merged'
 for ref in ['R1','R2']: assert abs(components[ref]['resistance']-5100) < 0.01
 for ref in ['R3','R4']: assert abs(components[ref]['resistance']-27) < 0.01
@@ -124,4 +142,4 @@ if not args.allow_unrouted:
     assert len(windows)==4 and all(abs(w['width']-1.25)<1e-5 and abs(w['height']-1.25)<1e-5 for w in windows), 'Exposed-pad stencil must have four windows'
     dnp={x['pcb_component_id'] for x in data if x['type']=='pcb_component' and x.get('do_not_place')}
     assert not any(x['type']=='pcb_solder_paste' and x.get('pcb_component_id') in dnp for x in data), 'Paste on an unpopulated probe pad'
-print(json.dumps({'result':'PASS','electrical_components':len(components),'assembled_components':70,'source_nets':len(nets),'pcb_traces':counts['pcb_trace'],'pcb_vias':counts['pcb_via'],'copper_pours':counts['pcb_copper_pour'],'schematic_sheets':counts['schematic_sheet']},indent=2))
+print(json.dumps({'result':'PASS','electrical_components':len(components),'assembled_components':73,'source_nets':len(nets),'pcb_traces':counts['pcb_trace'],'pcb_vias':counts['pcb_via'],'copper_pours':counts['pcb_copper_pour'],'schematic_sheets':counts['schematic_sheet'],'usb_direct_input_capacitance_uF':sum(c for _,c in direct_input_caps)*1e6,'usb_rise_time_typical_ms':(0.55*10000+30)*5/1000,'usb_inrush_physically_measured':False},indent=2))

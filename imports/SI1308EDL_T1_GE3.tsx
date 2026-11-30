@@ -45,11 +45,11 @@ export const SI1308EDL_T1_GE3 = (props: Omit<TransistorProps, "type">) => {
         <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin3"]} pcbX="-0.8001mm" pcbY="-0mm" width="0.8999982mm" height="0.7999984mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin2"]} pcbX="0.8001mm" pcbY="0.649986mm" width="0.8999982mm" height="0.7999984mm" shape="rect" />
 <smtpad solderMaskMargin="0.02mm" solderPasteMargin="0mm" portHints={["pin1"]} pcbX="0.8001mm" pcbY="-0.649986mm" width="0.8999982mm" height="0.7999984mm" shape="rect" />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.6999986000000007,"y":-1.099997799999997},{"x":-0.6999986000000007,"y":-0.6311392000000069}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.6999986000000007,"y":1.0999977999999828},{"x":0.09999979999999198,"y":1.0999977999999828}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.6999986000000007,"y":-1.099997799999997},{"x":0.09999979999999198,"y":-1.099997799999997}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.6999986000000007,"y":0.6311391999999927},{"x":-0.6999986000000007,"y":1.0999977999999828}]} />
-<silkscreenpath strokeWidth="0.15mm" route={[{"x":0.7999984000000069,"y":-1.2999974000000236},{"x":0.676810019950679,"y":-1.4250859285046573},{"x":0.8012683999999979,"y":-1.548910920239507},{"x":0.9257267800493167,"y":-1.4250859285046573},{"x":0.8025384000000031,"y":-1.2999974000000236}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.699999,"y":-1.099998},{"x":-0.699999,"y":-0.664999}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.699999,"y":1.099998},{"x":0.087171,"y":1.099998}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.699999,"y":-1.099998},{"x":0.087171,"y":-1.099998}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":-0.699999,"y":0.664999},{"x":-0.699999,"y":1.099998}]} />
+<silkscreenpath strokeWidth="0.15mm" route={[{"x":0.785238,"y":-1.314985},{"x":0.67681,"y":-1.425086},{"x":0.801268,"y":-1.548911},{"x":0.925727,"y":-1.425086},{"x":0.817298,"y":-1.314985}]} />
 <ReferenceLabel name={props.name} />
 <courtyardoutline outline={[{"x":-1.5000991,"y":1.2999851999999947},{"x":1.5000991,"y":1.2999851999999947},{"x":1.5000991,"y":-1.299985200000009},{"x":-1.5000991,"y":-1.299985200000009},{"x":-1.5000991,"y":1.2999851999999947}]} />
       </footprint>}

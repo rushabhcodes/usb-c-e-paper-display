@@ -36,18 +36,19 @@ traces=[e for e in circuit if e['type']=='pcb_trace']
 vias=[e for e in circuit if e['type']=='pcb_via']
 assert traces and vias
 manual_vias=[e for e in circuit if e['type']=='source_manually_placed_via']
-assert len(manual_vias)==84
+assert len(manual_vias)==91
 ground=next(e['source_net_id'] for e in circuit if e['type']=='source_net' and e['name']=='GND')
-assert len([e for e in manual_vias if e['source_net_id']==ground])==60
+assert len([e for e in manual_vias if e['source_net_id']==ground])==67
 busy=next(e['source_net_id'] for e in circuit if e['type']=='source_net' and e['name']=='EPD_BUSY')
 assert len([e for e in manual_vias if e['source_net_id']==busy])==2
 initial=srj.get('traces',[])
 authored_names={'VBUS_ENTRY','CORE_INPUT_LOCAL','CORE_SWITCH_LOCAL','CORE_OUTPUT_LOCAL','CORE_RESERVOIR_LOCAL','MCU_EXPOSED_GND','RUN_PULLUP','RUN_SERVICE_LINK','CRYSTAL_DRIVE','CRYSTAL_LOAD_IN','CRYSTAL_LOAD_OUT'}
+authored_names |= {'USB_INPUT_BYPASS','USB_RISE_TIMING','PANEL_GROUND_BRIDGE'}
 authored_names |= {f'MCU_pin{p}' for p in [5,15,10,41,50,51,60,59,24,29,68,69,76,61,64,32,30,31,6,7,11,12,13]}
 authored_names |= {name+'_RETURN' for name in ['C7_GND','C8_GND','C9_GND','C10_GND','C11_GND','C12_GND','C13_GND','C14_GND','C15_GND','C16_GND','C17_GND','C18_GND','C19_GND','C20_GND','C21_GND','C32_GND','C33_GND','C34_GND','C35_GND','C36_GND','Y1_CASE_2','Y1_CASE_4','CORE_REG_GND','CORE_FB_GND','MCU_PGND','MCU_FB_GND']}
 extra=json.loads(subprocess.check_output(['bun','-e','import {extraAuthoredPathNames} from "./product/display-routing"; import {coreAuthoredPathNames} from "./product/core-distribution"; import {additionalGroundReturns} from "./product/ground-returns"; console.log(JSON.stringify([...coreAuthoredPathNames,...extraAuthoredPathNames,...additionalGroundReturns.map(r=>r[0])]))'],cwd=root))
 authored_names |= set(extra)
-assert len(initial)==len(authored_names)==119==phases[0]['previousTraceCount']
+assert len(initial)==len(authored_names)==129==phases[0]['previousTraceCount']
 assert 'pcbPaths={' not in source
 sources={e['source_trace_id']:e.get('name') for e in circuit if e['type']=='source_trace'}
 assert {sources.get(t.get('source_trace_id')) for t in initial}==authored_names

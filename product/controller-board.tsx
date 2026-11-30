@@ -22,6 +22,8 @@ import { TYPE_C_31_M_12 } from "../imports/TYPE_C_31_M_12"
 import { FBF05FT_R470_00L } from "../imports/FBF05FT_R470_00L"
 import { RP2354B } from "../imports/RP2354B"
 import { TLV62569DBVR } from "../imports/TLV62569DBVR"
+import { TPS22918DBVR } from "../imports/TPS22918DBVR"
+import { A_0603B103K500NT } from "../imports/A_0603B103K500NT"
 import { MWSA0402S_2R2MT } from "../imports/MWSA0402S_2R2MT"
 import { CL21A226MAQNNNE } from "../imports/CL21A226MAQNNNE"
 import { A_0603WAF8201T5E } from "../imports/A_0603WAF8201T5E"
@@ -45,6 +47,7 @@ const capacitorParts: Record<string, ComponentType<Omit<CapacitorProps, "capacit
   C412634: UMK212BBJ475KG_T,
   C13585: CL31A106KBHNNNE,
   C45783: CL21A226MAQNNNE,
+  C57112: A_0603B103K500NT,
 }
 const resistorParts: Record<string, ComponentType<Omit<ResistorProps, "resistance">>> = {
   C23186: A_0603WAF5101T5E,
@@ -59,7 +62,7 @@ const resistorParts: Record<string, ComponentType<Omit<ResistorProps, "resistanc
 // Physical pin numbers are intentional: they make the datasheet audit explicit.
 // Panel: GDEY075T7, UC8179, 800x480, 24-contact / 0.5-mm FPC.
 // Manufacturer datasheet: docs/reference/README.md, pin table and circuit (p. 40).
-const sheetOf = (section: string) => ["Flash","Control"].includes(section) ? "SHEET_SERVICE" : section === "CorePower" ? "SHEET_CORE" : ["USB", "Power"].includes(section) ? "SHEET_POWER" : ["Panel", "PanelPower", "Boost", "PanelCaps"].includes(section) ? "SHEET_DISPLAY" : "SHEET_MCU"
+const sheetOf = (section: string) => ["Flash","Control"].includes(section) ? "SHEET_SERVICE" : section === "CorePower" ? "SHEET_CORE" : ["USB", "Inrush", "Power"].includes(section) ? "SHEET_POWER" : ["Panel", "PanelPower", "Boost", "PanelCaps"].includes(section) ? "SHEET_DISPLAY" : "SHEET_MCU"
 const net = (name: string) => `net.${name}`
 
 type CapRow = readonly [string, string, string, string, string, number, number, number, string, number, number]
@@ -94,6 +97,10 @@ const caps: readonly CapRow[] = [
   ["C34", "10uF", "0805", "C15850", "VSYS", -34.3, -7, 270, "CorePower", -6, 2],
   ["C35", "22uF", "0805", "C45783", "VCORE", -20.5, -8, 0, "CorePower", 2, 2],
   ["C36", "22uF", "0805", "C45783", "VCORE", -20.5, -11, 0, "CorePower", 3.4, 2],
+  // Only C1, C2 and C37 are directly exposed to USB hot-plug. All bulk
+  // capacitors are behind U6; C38 programs a roughly 26 ms rise at 5 V.
+  ["C37", "1uF", "0603", "C15849", "USB_FUSED", -42.5, 21.75, 180, "Inrush", -6, 9],
+  ["C38", "10nF", "0603", "C57112", "INRUSH_CT", -34.9, 19.5, 0, "Inrush", 2, 9],
   // Display high-voltage rail capacitors; selected parts are all rated 50 V.
   ["C22", "1uF", "0603", "C15849", "EPD_VSHR", 43.2, 17.3, 180, "PanelCaps", 1, -5],
   ["C23", "1uF", "0603", "C15849", "EPD_3V3", 39.1, 18, 180, "PanelPower", -5.6, -6],
@@ -196,7 +203,7 @@ const groundDrops = [
   {name:"C35_GND",from:".C35 > .pin2",x:-18.1,y:-8},
   {name:"C36_GND",from:".C36 > .pin2",x:-18.1,y:-11},
   {name:"Y1_CASE_2",from:".Y1 > .pin2",x:-1,y:2},
-  {name:"Y1_CASE_4",from:".Y1 > .pin4",x:-4.6,y:-2.2},
+  {name:"Y1_CASE_4",from:".Y1 > .pin4",x:-5.2,y:-.8},
   {name:"CORE_REG_GND",from:".U5 > .pin2",x:-30.7,y:-8},
   {name:"CORE_FB_GND",from:".R17 > .pin2",x:-33,y:-13.6},
   {name:"MCU_PGND",from:".U1 > .pin62",x:-17.5,y:3.400044},
@@ -225,7 +232,7 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       <schematicsheet name="SHEET_CORE" displayName="RP2354B external core supply" sheetIndex={4} />
       <schematicsheet name="SHEET_DISPLAY" displayName="7.5-inch raw panel and boost supply" sheetIndex={3} />
       {[
-        ["USB", "USB-C / 5 V input"], ["Power", "3.3 V MCU supply"],
+        ["USB", "USB-C / 5 V input"], ["Inrush", "Controlled-rise USB power"], ["Power", "3.3 V MCU supply"],
         ["MCU", "RP2354B"], ["Decoupling", "Local MCU bypass capacitors"],
         ["Flash", "Internal flash / BOOTSEL"], ["CorePower", "External 1.092 V core supply"], ["Clock", "12 MHz reference"],
         ["Control", "Reset and debug"], ["Panel", "Raw 7.5-inch panel interface"],
@@ -235,6 +242,8 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
 
       <net name="GND" isGroundNet />
       <net routingPhaseIndex={1} name="VBUS" isPowerNet nominalTraceWidth="0.4mm" />
+      <net routingPhaseIndex={1} name="USB_FUSED" isPowerNet nominalTraceWidth="0.4mm" />
+      <net routingPhaseIndex={1} name="INRUSH_CT" />
       <net routingPhaseIndex={1} name="VSYS" isPowerNet nominalTraceWidth="0.4mm" />
       <net routingPhaseIndex={1} name="V3V3" isPowerNet nominalTraceWidth="0.25mm" />
       <net routingPhaseIndex={1} name="VCORE" isPowerNet nominalTraceWidth="0.2mm" />
@@ -253,6 +262,10 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       <trace routingPhaseIndex={1} name="VBUS_ENTRY" from=".J1 > .VBUS2" to=".C1 > .pin1"
         thickness="0.4mm" pcbPathRelativeTo=".J1 > .VBUS2"
         pcbPath={[{x:-2.3999571,y:3.25}, {x:-3.1499571,y:4}]} />
+      <trace routingPhaseIndex={1} name="USB_INPUT_BYPASS" from=".U6 > .pin1" to=".C37 > .pin1"
+        thickness="0.4mm" maxLength="2.5mm" pcbPathRelativeTo=".U6 > .pin1" pcbPath={[{x:1.54997,y:-.75}]} />
+      <trace routingPhaseIndex={1} name="USB_RISE_TIMING" from=".U6 > .pin4" to=".C38 > .pin1"
+        thickness="0.15mm" maxLength="2.5mm" pcbPathRelativeTo=".U6 > .pin4" pcbPath={[{x:-1.90005,y:1.5}]} />
 
       {/* External core supply: RP2350 datasheet Figure 24. VREG_FB and
           VREG_PGND are grounded; VREG_LX is open; AVDD/VIN remain at 3.3 V. */}
@@ -282,6 +295,12 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       <DisplayRouting />
       <CoreDistribution />
       <GroundReturns />
+      {/* Join the display bypass ground region to the main plane physically;
+          a shared net name alone does not connect separated copper regions. */}
+      <trace name="PANEL_GROUND_BRIDGE" routingPhaseIndex={1}
+        from=".C24_RETURN_VIA > .top" to=".PANEL_GND_17_VIA > .top"
+        thickness="0.25mm" maxLength="2mm"
+        pcbPathRelativeTo=".C24_RETURN_VIA > .top" pcbPath={[{x:0,y:0}]} />
       <trace routingPhaseIndex={1} name="RUN_PULLUP" from=".R8 > .pin2" to=".TP6 > .pin1" thickness="0.15mm"
         pcbPathRelativeTo=".R8 > .pin2" pcbPath={[{x:1.246636,y:-1.246636}]} />
       <trace routingPhaseIndex={1} name="RUN_SERVICE_LINK" from=".TP6 > .pin1" to=".SW2 > .pin1" thickness="0.15mm"
@@ -299,7 +318,7 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
           DM1: net("USB_DM"), DM2: net("USB_DM")}} />
       <A_1206L050_33NR name="F1"
         pcbX={-39} pcbY={13} schX={-3} schY={6} schSectionName="USB" schSheetName={sheetOf("USB")}
-        connections={{pin1: net("VBUS"), pin2: net("VSYS")}} />
+        connections={{pin1: net("VBUS"), pin2: net("USB_FUSED")}} />
       <USBLC6_2SC6 name="U2" pcbX={-39} pcbY={0} pcbRotation={90}
         schX={0} schY={1} schSectionName="USB" schSheetName={sheetOf("USB")}
         connections={{pin1: net("USB_DP"), pin6: net("USB_DP"), pin3: net("USB_DM"), pin4: net("USB_DM"),
@@ -308,6 +327,10 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       <AP2112K_3_3TRG1 name="U3" pcbX={-31} pcbY={15} pcbRotation={90}
         schX={5} schY={-3} schSectionName="Power" schSheetName={sheetOf("Power")}
         connections={{pin1: net("VSYS"), pin2: net("GND"), pin3: net("VSYS"), pin5: net("V3V3")}} />
+      <TPS22918DBVR name="U6" pcbX={-38.5} pcbY={21} pcbRotation={180}
+        schX={-2} schY={9} schSectionName="Inrush" schSheetName="SHEET_POWER"
+        connections={{pin1:net("USB_FUSED"), pin2:net("GND"), pin3:net("USB_FUSED"),
+          pin4:net("INRUSH_CT"), pin5:net("VSYS"), pin6:net("VSYS")}} />
       <AP2112K_3_3TRG1 name="U4" pcbX={46.5} pcbY={0.5} pcbRotation={180}
         schX={-8} schY={-3.5} schSectionName="PanelPower" schSheetName={sheetOf("PanelPower")}
         connections={{pin1: net("VSYS"), pin2: net("GND"), pin3: net("EPD_EN"), pin5: net("EPD_3V3")}} />
@@ -358,7 +381,7 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       {caps.map(([name, capacitance, footprint, sku, rail, pcbX, pcbY, pcbRotation, schSectionName, schX, schY]) => {
         const Part = capacitorParts[sku]
         return <Part key={name} name={name} pcbX={pcbX} pcbY={pcbY} pcbRotation={pcbRotation}
-          maxDecouplingTraceLength={name === "C19" ? "2mm" : ["C15", "C16"].includes(name) ? "6mm" : Number(name.slice(1)) >= 7 && Number(name.slice(1)) <= 18 ? "4mm" : undefined}
+          maxDecouplingTraceLength={name === "C37" ? "2.5mm" : name === "C19" ? "2mm" : ["C15", "C16"].includes(name) ? "6mm" : Number(name.slice(1)) >= 7 && Number(name.slice(1)) <= 18 ? "4mm" : undefined}
           schX={schX} schY={schY} schSectionName={schSectionName} schSheetName={sheetOf(schSectionName)} schOrientation="vertical"
           connections={localGroundCapNames.has(name) ? {pin1: net(rail)} : {pin1: net(rail), pin2: net("GND")}} />
       })}
@@ -381,7 +404,10 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
       {mechanical.pcb_holes_mm.map(([pcbX,pcbY],i) =>
         <Fragment key={i}><hole name={`H${i+1}`} diameter="3.2mm" pcbX={pcbX} pcbY={pcbY} /></Fragment>)}
       {[[-40,24],[12,24],[-40,-24]].map(([pcbX,pcbY],i) =>
-        <Fragment key={i}><fiducial name={`FID${i+1}`} pcbX={pcbX} pcbY={pcbY} padDiameter={1} soldermaskPullback={0.5} /></Fragment>)}
+        // Explicit native pad: this pinned Core's fiducial primitive covers
+        // its copper with mask. These marks need exposed copper and no paste.
+        <Fragment key={i}><smtpad pcbX={pcbX} pcbY={pcbY} layer="top" shape="circle"
+          radius={0.5} solderMaskMargin={0.5} coveredWithSolderMask={false} noSolderPaste /></Fragment>)}
       {["GND","V3V3","VCORE","SWDIO","SWCLK","RUN"].map((rail,i) =>
         <testpoint key={rail} name={`TP${i+1}`} padDiameter={1.5} footprintVariant="pad" doNotPlace
           footprint={<footprint>
@@ -390,11 +416,11 @@ export function ControllerBoard({children}: {children?: ReactNode} = {}) {
           </footprint>} pcbX={i < 3 ? -17+i*3.5 : i === 5 ? -4 : 0} pcbY={i < 3 ? -24 : [8,4,-14][i-3]}
           schX={i === 5 ? -3.5 : -9+i*2} schY={i === 5 ? -3.33 : -7} schSectionName="Control" schSheetName={sheetOf("Control")} connections={{pin1: net(rail)}} />)}
       <silkscreentext text="USB-C E-PAPER" pcbX={-11} pcbY={23} fontSize={2} />
-      <silkscreentext text="RP2354B / 7.5 IN / 800 x 480" pcbX={-8} pcbY={19.5} fontSize={1} />
-      <silkscreentext text="REV C / RP2354B" pcbX={20} pcbY={-23} fontSize={1} />
-      <silkscreentext text="BOOT" pcbX={-28} pcbY={-15.5} fontSize={1} />
-      <silkscreentext text="RESET" pcbX={-8} pcbY={-15.5} fontSize={1} />
-      <silkscreentext text="RAW EPD / CONTACTS DOWN" pcbX={24} pcbY={-18} fontSize={1} />
+      <silkscreentext text="RP2354B / 7.5 IN / 800 x 480" pcbX={-8} pcbY={19.5} fontSize={1.7} />
+      <silkscreentext text="REV D / RP2354B" pcbX={20} pcbY={-23} fontSize={1.7} />
+      <silkscreentext text="BOOT" pcbX={-28} pcbY={-15.5} fontSize={1.7} />
+      <silkscreentext text="RESET" pcbX={-8} pcbY={-15.5} fontSize={1.7} />
+      <silkscreentext text="CONTACTS DOWN" pcbX={24} pcbY={-18} fontSize={1.7} />
       {children}
     </board>
   )

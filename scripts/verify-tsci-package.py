@@ -88,6 +88,10 @@ def main():
         ("build", ["bun", "run", "build", "--autorouter-debug", "--autorouter-debug-dir",
                    "dist/native-routing-final-release", "--autorouter-dump-srj", "all", "--autorouter-threads", "1"]),
         ("release-checks", ["python", "scripts/verify-release.py"]),
+        ("artwork-env", ["python", "-m", "venv", ".venv-fabrication"]),
+        ("artwork-dependencies", [str(root / ".venv-fabrication/bin/python"), "-m", "pip", "install", "-r", "scripts/fabrication-requirements.txt"]),
+        ("fabrication-artwork", [str(root / ".venv-fabrication/bin/python"), "scripts/check-fabrication-artwork.py"]),
+        ("fabrication-connectivity", [str(root / ".venv-fabrication/bin/python"), "scripts/check-fabrication-connectivity.py"]),
     ]
     for label, command in commands:
         print(f"Running {label}: {' '.join(command)}", flush=True)

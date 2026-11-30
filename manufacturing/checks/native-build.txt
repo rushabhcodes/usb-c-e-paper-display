@@ -1,20 +1,20 @@
+$ tsci build index.circuit.tsx --autorouter-debug --autorouter-debug-dir dist/native-routing-final-release --autorouter-dump-srj all --autorouter-threads "1"
 Building 1 file(s)...
 Building index.circuit.tsx...
 Generating circuit JSON...
 Wrote debug artifact: dist/native-routing-final-release/placement-unrouted.png
-Autorouting <board#983(.USB_EPAPER>.CONTROLLER) /> phase 1/1 "MAIN_ROUTE" start: connections=67, obstacles=372, previous_traces=119, router=tscircuit, version=beta_pipeline9, solver=AutoroutingPipelineSolver9_PreloadedTraceGraph, effort=1x, cache=disabled(no_cache_engine)
-  connections: MCU_pin66, MCU_pin67, MCU_pin75, MCU_pin33, MCU_pin34, MCU_pin35, MCU_pin8, MCU_pin9, net.VBUS, net.VSYS, net.V3V3, net.VCORE, net.EPD_3V3, net.EPD_SW, net.EPD_PUMP, net.EPD_VGH, net.EPD_VGL, net.EPD_VSH, net.EPD_VSL, net.EPD_VCOM, net.EPD_VSHR, net.CC1, net.CC2, net.USB_DP, net.USB_DM, net.EPD_EN, net.USB_DM_MCU, net.USB_DP_MCU, net.XIN, net.XOUT, net.QSPI_SS, net.CORE_SW, net.CORE_FB, net.SWCLK, net.SWDIO, net.RUN, net.EPD_DC, net.EPD_CS, net.SCK_MCU, net.MOSI_MCU, net.EPD_RST, net.EPD_BUSY, net.XOSC_OUT, net.BOOT_N, net.EPD_GDR, net.EPD_RESE, net.EPD_SCK, net.EPD_MOSI, net.EPD_VDD,
+Autorouting <board#1046(.USB_EPAPER>.CONTROLLER) /> phase 1/1 "MAIN_ROUTE" start: connections=70, obstacles=389, previous_traces=129, router=tscircuit, version=beta_pipeline9, solver=AutoroutingPipelineSolver9_PreloadedTraceGraph, effort=1x, cache=disabled(no_cache_engine)
+  connections: MCU_pin66, MCU_pin67, MCU_pin75, MCU_pin33, MCU_pin34, MCU_pin35, MCU_pin8, MCU_pin9, net.VBUS, net.USB_FUSED, net.INRUSH_CT, net.VSYS, net.V3V3, net.VCORE, net.EPD_3V3, net.EPD_SW, net.EPD_PUMP, net.EPD_VGH, net.EPD_VGL, net.EPD_VSH, net.EPD_VSL, net.EPD_VCOM, net.EPD_VSHR, net.CC1, net.CC2, net.USB_DP, net.USB_DM, net.EPD_EN, net.USB_DM_MCU, net.USB_DP_MCU, net.XIN, net.XOUT, net.QSPI_SS, net.CORE_SW, net.CORE_FB, net.SWCLK, net.SWDIO, net.RUN, net.EPD_DC, net.EPD_CS, net.SCK_MCU, net.MOSI_MCU, net.EPD_RST, net.EPD_BUSY, net.XOSC_OUT, net.BOOT_N, net.EPD_GDR, net.EPD_RESE, net.EPD_SCK, net.EPD_MOSI, net.EPD_VDD,
 Wrote debug artifact: dist/native-routing-final-release/phase-1.input.simple-route.json
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=topologyPlanningSolver steps=1 progress=16% iterations_per_second=292 elapsed=6.1s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=portPointPathingSolver steps=9 progress=44% iterations_per_second=186500 elapsed=16.9s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=11 progress=52% iterations_per_second=2074 elapsed=31.6s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=14 progress=55% iterations_per_second=112216 elapsed=42.8s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=34 progress=56% iterations_per_second=308760 elapsed=65.6s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=58 progress=56% iterations_per_second=1164 elapsed=75.8s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=78 progress=86% iterations_per_second=54 elapsed=86.1s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=98 progress=86% iterations_per_second=16712 elapsed=96.7s
-  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=lengthMatchingPostProcessingSolver steps=115 progress=92% iterations_per_second=156 elapsed=107.4s
-  phase 1/1 "MAIN_ROUTE" done: routed_traces=202, jumpers=0, errors=0, elapsed=109.6s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=topologyPlanningSolver steps=1 progress=16% iterations_per_second=1000 elapsed=3.4s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=17 progress=56% iterations_per_second=378376 elapsed=20.0s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=21 progress=56% iterations_per_second=396328 elapsed=30.4s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=32 progress=56% iterations_per_second=4500 elapsed=47.4s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=highDensityRouteSolver steps=45 progress=56% iterations_per_second=4748 elapsed=57.6s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=traceSimplificationSolver steps=69 progress=68% iterations_per_second=4784 elapsed=67.7s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=92 progress=86% iterations_per_second=4094 elapsed=77.9s
+  phase 1/1 "MAIN_ROUTE" progress: solver=AutoroutingPipelineSolver9_PreloadedTraceGraph solver_phase=pipeline9JointDrcRepairSolver steps=118 progress=87% iterations_per_second=109 elapsed=88.0s
+  phase 1/1 "MAIN_ROUTE" done: routed_traces=215, jumpers=0, errors=0, elapsed=97.7s
 Wrote debug artifact: dist/native-routing-final-release/phase-1.output.traces.json
 Wrote debug artifact: dist/native-routing-final-release/phase-1-routed.png
 Could not save autorouting paths for subcircuit_source_group_2: Only port-anchored wire/via routes can be saved
@@ -23,7 +23,7 @@ Circuit JSON written to dist/index/circuit.json
 
 Build complete
   Circuits  1 passed
-  Options   autorouter-debug, autorouter-timeout, autorouter-dump-srj
+  Options   autorouter-debug, autorouter-dump-srj
   Output    dist
 
 ✓ Done

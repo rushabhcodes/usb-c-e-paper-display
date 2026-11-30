@@ -6,7 +6,7 @@
   "drawing_pages": 6,
   "dimension_lines": 20,
   "mechanical_parts_in_pcb_bom": 0,
-  "circuit_sha256": "ed89b21b2562ecb7d349fac48c588345eaf6dbeb27a3aa2065188fb51c4efc0b",
+  "circuit_sha256": "e069e50af753b332624f1df168e33bb9e043038ca0f5c525847fd719f7e37b0d",
   "physical_fit_tested": false,
   "explosion_geometry_coverage": "Complete closed geometry; actual physical assembly remains untested"
 }

@@ -24,6 +24,7 @@ export function SystemDesign() {
       description="USB 5 V feeds independent MCU and switched-panel regulators. All high-voltage panel boost and reservoir components are on the controller PCB; no external display driver board is needed.">
       <systemblock.component name="USB_5V" displayName="USB-C / 5 V" pcbComponentNames={["J1","R1","R2"]} />
       <systemblock.component name="FUSE" displayName="500 mA resettable fuse" pcbComponentName="F1" />
+      <systemblock.component name="INRUSH" displayName="Controlled-rise USB power" pcbComponentNames={["U6","C37","C38"]} description="TPS22918 with 10 nF CT; approximately 26 ms rise at 5 V. All regulator bulk capacitors are downstream." />
       <systemblock.component name="MCU_REG" displayName="MCU 3.3 V regulator" pcbComponentNames={["U3","C3","C4"]} />
       <systemblock.component name="RP2354B" displayName="RP2354B / internal flash" pcbComponentNames={["U1"]} description="External 1.092 V buck supply; internal regulator disabled per Raspberry Pi Figure 24. Local bypass on every supply pin." />
       <systemblock.component name="CORE_REG" displayName="1.092 V core buck" pcbComponentNames={["U5","L2","C34","C35","C36","R16","R17"]} description="TLV62569: 2.2 uH and 2 x 22 uF; 8.2 k / 10 k feedback; enabled from V3V3." />
@@ -32,11 +33,12 @@ export function SystemDesign() {
       <systemblock.component name="RESERVOIRS" displayName="50 V panel rail capacitors" pcbComponentNames={["C22","C24","C25","C28","C29","C30","C31"]} />
       <systemblock.component name="RAW_PANEL" displayName="Raw display power rails" pcbComponentName="J2" />
       <systemblock.connection from="USB_5V" to="FUSE" label="VBUS" kind="power" />
-      <systemblock.connection from="FUSE" to="MCU_REG" label="VSYS" kind="power" />
-      <systemblock.connection from="FUSE" to="CORE_REG" label="VSYS" kind="power" />
+      <systemblock.connection from="FUSE" to="INRUSH" label="USB_FUSED" kind="power" />
+      <systemblock.connection from="INRUSH" to="MCU_REG" label="VSYS" kind="power" />
+      <systemblock.connection from="INRUSH" to="CORE_REG" label="VSYS" kind="power" />
       <systemblock.connection from="MCU_REG" to="CORE_REG" label="Enable" />
       <systemblock.connection from="CORE_REG" to="RP2354B" label="VCORE / 1.092 V" kind="power" />
-      <systemblock.connection from="FUSE" to="PANEL_REG" label="VSYS" kind="power" />
+      <systemblock.connection from="INRUSH" to="PANEL_REG" label="VSYS" kind="power" />
       <systemblock.connection from="MCU_REG" to="RP2354B" label="V3V3" kind="power" />
       <systemblock.connection from="RP2354B" to="PANEL_REG" label="GP14 enable" />
       <systemblock.connection from="PANEL_REG" to="BOOST" label="EPD_3V3" kind="power" />

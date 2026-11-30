@@ -37,7 +37,12 @@
       "rear_floor_clearance_mm": 3.7010610000000006
     },
     {
-      "name": "D1",
+      "name": "U6",
+      "minimum_body_case_z_mm": 6.1010610000000005,
+      "rear_floor_clearance_mm": 3.7010610000000006
+    },
+    {
+      "name": "D2",
       "minimum_body_case_z_mm": 6.300000000000001,
       "rear_floor_clearance_mm": 3.900000000000001
     },
@@ -47,7 +52,7 @@
       "rear_floor_clearance_mm": 3.900000000000001
     },
     {
-      "name": "D2",
+      "name": "D1",
       "minimum_body_case_z_mm": 6.300000000000001,
       "rear_floor_clearance_mm": 3.900000000000001
     },
@@ -147,6 +152,11 @@
       "rear_floor_clearance_mm": 4.550000000000001
     },
     {
+      "name": "C3",
+      "minimum_body_case_z_mm": 6.950000000000001,
+      "rear_floor_clearance_mm": 4.550000000000001
+    },
+    {
       "name": "C2",
       "minimum_body_case_z_mm": 6.950000000000001,
       "rear_floor_clearance_mm": 4.550000000000001
@@ -157,17 +167,17 @@
       "rear_floor_clearance_mm": 4.550000000000001
     },
     {
-      "name": "C3",
-      "minimum_body_case_z_mm": 6.950000000000001,
-      "rear_floor_clearance_mm": 4.550000000000001
-    },
-    {
       "name": "C15",
       "minimum_body_case_z_mm": 6.950000000000001,
       "rear_floor_clearance_mm": 4.550000000000001
     },
     {
       "name": "C16",
+      "minimum_body_case_z_mm": 6.950000000000001,
+      "rear_floor_clearance_mm": 4.550000000000001
+    },
+    {
+      "name": "C37",
       "minimum_body_case_z_mm": 6.950000000000001,
       "rear_floor_clearance_mm": 4.550000000000001
     },
@@ -192,6 +202,11 @@
       "rear_floor_clearance_mm": 4.550000000000001
     },
     {
+      "name": "C38",
+      "minimum_body_case_z_mm": 6.950000000000001,
+      "rear_floor_clearance_mm": 4.550000000000001
+    },
+    {
       "name": "Y1",
       "minimum_body_case_z_mm": 7.049000000000001,
       "rear_floor_clearance_mm": 4.649000000000001
@@ -208,6 +223,11 @@
     },
     {
       "name": "C7",
+      "minimum_body_case_z_mm": 7.250000000000001,
+      "rear_floor_clearance_mm": 4.850000000000001
+    },
+    {
+      "name": "C9",
       "minimum_body_case_z_mm": 7.250000000000001,
       "rear_floor_clearance_mm": 4.850000000000001
     },
@@ -252,12 +272,7 @@
       "rear_floor_clearance_mm": 4.850000000000001
     },
     {
-      "name": "C8",
-      "minimum_body_case_z_mm": 7.250000000000001,
-      "rear_floor_clearance_mm": 4.850000000000001
-    },
-    {
-      "name": "C9",
+      "name": "C20",
       "minimum_body_case_z_mm": 7.250000000000001,
       "rear_floor_clearance_mm": 4.850000000000001
     },
@@ -267,7 +282,7 @@
       "rear_floor_clearance_mm": 4.850000000000001
     },
     {
-      "name": "C20",
+      "name": "C8",
       "minimum_body_case_z_mm": 7.250000000000001,
       "rear_floor_clearance_mm": 4.850000000000001
     },
@@ -282,12 +297,12 @@
       "rear_floor_clearance_mm": 4.9
     },
     {
-      "name": "R2",
+      "name": "R3",
       "minimum_body_case_z_mm": 7.300000000000001,
       "rear_floor_clearance_mm": 4.9
     },
     {
-      "name": "R3",
+      "name": "R4",
       "minimum_body_case_z_mm": 7.300000000000001,
       "rear_floor_clearance_mm": 4.9
     },
@@ -302,7 +317,7 @@
       "rear_floor_clearance_mm": 4.9
     },
     {
-      "name": "R4",
+      "name": "R2",
       "minimum_body_case_z_mm": 7.300000000000001,
       "rear_floor_clearance_mm": 4.9
     },
@@ -332,12 +347,12 @@
       "rear_floor_clearance_mm": 4.9
     },
     {
-      "name": "R17",
+      "name": "R10",
       "minimum_body_case_z_mm": 7.300000000000001,
       "rear_floor_clearance_mm": 4.9
     },
     {
-      "name": "R10",
+      "name": "R17",
       "minimum_body_case_z_mm": 7.300000000000001,
       "rear_floor_clearance_mm": 4.9
     },

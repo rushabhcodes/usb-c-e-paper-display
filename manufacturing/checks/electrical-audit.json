@@ -1,10 +1,13 @@
 {
   "result": "PASS",
-  "electrical_components": 76,
-  "assembled_components": 70,
-  "source_nets": 42,
-  "pcb_traces": 202,
-  "pcb_vias": 132,
-  "copper_pours": 1,
-  "schematic_sheets": 5
+  "electrical_components": 79,
+  "assembled_components": 73,
+  "source_nets": 44,
+  "pcb_traces": 215,
+  "pcb_vias": 136,
+  "copper_pours": 2,
+  "schematic_sheets": 5,
+  "usb_direct_input_capacitance_uF": 2.0999999999999996,
+  "usb_rise_time_typical_ms": 27.65,
+  "usb_inrush_physically_measured": false
 }
